@@ -1,0 +1,220 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  .matching-container {
+    margin: 35px auto 60px;
+  }
+
+  .matching-header {
+    background: linear-gradient(135deg, #94112B, #C51636);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 28px;
+  }
+
+  .matching-card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  .matching-table {
+    margin-bottom: 0;
+  }
+
+  .matching-table thead th {
+    background: #94112B;
+    color: white;
+    padding: 16px;
+    border: none;
+    white-space: nowrap;
+  }
+
+  .matching-table tbody td {
+    padding: 17px 16px;
+    vertical-align: middle;
+  }
+
+  .matching-table tbody tr:hover {
+    background: #FFF3F5;
+  }
+
+  .blood-group-badge {
+    background: #FCE8ED;
+    color: #94112B;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-weight: 700;
+  }
+
+  .units-badge {
+    background: #F0F2F5;
+    color: #343A40;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .requester-name {
+    color: #343A40;
+    font-weight: 600;
+  }
+
+  .accept-btn {
+    background: #198754;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 15px;
+  }
+
+  .accept-btn:hover {
+    background: #146C43;
+    color: white;
+  }
+
+  .reject-btn {
+    background: #C51636;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 15px;
+  }
+
+  .reject-btn:hover {
+    background: #94112B;
+    color: white;
+  }
+
+  .empty-matches {
+    background: white;
+    padding: 50px 20px;
+    text-align: center;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  .empty-matches i {
+    font-size: 48px;
+    color: #C51636;
+  }
+</style>
+
+<div class="container matching-container">
+
+  <!-- Page Heading -->
+  <div class="matching-header text-center">
+    <h2>
+      <i class="bi bi-bell-fill me-2"></i>
+      Matching Blood Requests
+    </h2>
+    <p class="mb-0">
+      View blood requests matching your blood group and respond to help save lives.
+    </p>
+  </div>
+
+  <!-- Messages -->
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <!-- Matching Requests -->
+  {% if matches %}
+
+    <div class="matching-card">
+
+      <h5 class="mb-3" style="color:#94112B; font-weight:700;">
+        <i class="bi bi-clipboard2-pulse me-2"></i>
+        Available Matching Requests
+      </h5>
+
+      <div class="table-responsive">
+        <table class="table matching-table align-middle">
+
+          <thead>
+            <tr>
+              <th>Blood Group</th>
+              <th>Units Required</th>
+              <th>Requester</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for m in matches %}
+            <tr>
+
+              <td>
+                <span class="blood-group-badge">
+                  {{ m.request.blood_group }}
+                </span>
+              </td>
+
+              <td>
+                <span class="units-badge">
+                  {{ m.request.units_required }} Units
+                </span>
+              </td>
+
+              <td>
+                <i class="bi bi-person-circle me-2" style="color:#C51636;"></i>
+                <span class="requester-name">
+                  {% if m.request.hospital %}
+                    {{ m.request.hospital.hospital_name }}
+                  {% else %}
+                    {{ m.request.requested_by.username }}
+                  {% endif %}
+                </span>
+              </td>
+
+              <td>
+                <div class="d-flex gap-2 flex-wrap">
+
+                  <a href="{% url 'donors:respond-request' m.id 'accept' %}"
+                     class="btn btn-sm accept-btn"
+                     onclick="return confirm('Accept this blood request?');">
+                    <i class="bi bi-check-circle me-1"></i> Accept
+                  </a>
+
+                  <a href="{% url 'donors:respond-request' m.id 'reject' %}"
+                     class="btn btn-sm reject-btn"
+                     onclick="return confirm('Reject this blood request?');">
+                    <i class="bi bi-x-circle me-1"></i> Reject
+                  </a>
+
+                </div>
+              </td>
+
+            </tr>
+            {% endfor %}
+          </tbody>
+
+        </table>
+      </div>
+
+    </div>
+
+  {% else %}
+
+    <div class="empty-matches">
+      <i class="bi bi-bell-slash"></i>
+      <h5 class="mt-3">No Matching Requests</h5>
+      <p class="text-muted mb-0">
+        There are currently no blood requests matching your profile.
+      </p>
+    </div>
+
+  {% endif %}
+
+</div>
+
+{% endblock %}

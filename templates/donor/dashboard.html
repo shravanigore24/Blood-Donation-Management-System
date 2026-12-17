@@ -1,0 +1,221 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+  .donor-dashboard {
+    margin: 35px auto 60px;
+  }
+
+  .donor-header {
+    background: linear-gradient(135deg, #94112B, #C51636);
+    color: white;
+    padding: 32px;
+    border-radius: 15px;
+    margin-bottom: 28px;
+  }
+
+  .donor-stat {
+    background: white;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: transform 0.2s ease;
+  }
+
+  .donor-stat:hover {
+    transform: translateY(-4px);
+  }
+
+  .stat-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FCE8ED;
+    color: #C51636;
+    border-radius: 12px;
+    font-size: 25px;
+    margin: 0 auto 12px;
+  }
+
+  .stat-number {
+    color: #94112B;
+    font-size: 34px;
+    font-weight: 700;
+  }
+
+  .dashboard-card {
+    background: white;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  .section-heading {
+    color: #94112B;
+    font-weight: 700;
+  }
+
+  .donation-info {
+    background: #FFF3F5;
+    border-left: 4px solid #C51636;
+    padding: 18px;
+    border-radius: 9px;
+  }
+
+  .action-btn {
+    border-radius: 8px;
+    padding: 11px 17px;
+    font-weight: 600;
+  }
+
+  .action-primary {
+    background: #C51636;
+    color: white;
+    border: 1px solid #C51636;
+  }
+
+  .action-primary:hover {
+    background: #94112B;
+    color: white;
+  }
+
+  .action-outline {
+    color: #94112B;
+    border: 1px solid #C51636;
+    background: white;
+  }
+
+  .action-outline:hover {
+    background: #C51636;
+    color: white;
+  }
+</style>
+
+<div class="container donor-dashboard">
+
+  <!-- Welcome Header -->
+  <div class="donor-header">
+    <h2>
+      <i class="bi bi-person-heart me-2"></i> Donor Dashboard
+    </h2>
+    <p class="mb-0">
+      Welcome, {{ donor.full_name }}! Thank you for being a lifesaver.
+    </p>
+  </div>
+
+  <!-- Statistics -->
+  <div class="row g-4 mb-4">
+
+    <div class="col-md-6">
+      <div class="card donor-stat text-center h-100">
+        <div class="card-body p-4">
+          <div class="stat-icon">
+            <i class="bi bi-droplet-fill"></i>
+          </div>
+          <h6 class="text-muted">Total Donations</h6>
+          <div class="stat-number">{{ donations_count }}</div>
+          <p class="text-muted mb-0">Your donation contributions</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card donor-stat text-center h-100">
+        <div class="card-body p-4">
+          <div class="stat-icon">
+            <i class="bi bi-heart-pulse-fill"></i>
+          </div>
+          <h6 class="text-muted">Completed Donations</h6>
+          <div class="stat-number">{{ completed_donations }}</div>
+          <p class="text-muted mb-0">Successful donations</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Last Donation -->
+  {% if last_donation %}
+  <div class="card dashboard-card mt-4">
+    <div class="card-body p-4">
+
+      <h5 class="section-heading mb-3">
+        <i class="bi bi-clock-history me-2"></i> Last Donation
+      </h5>
+
+      <div class="donation-info">
+        <p class="mb-2">
+          <strong>Blood Group:</strong>
+          {{ last_donation.request.blood_group }}
+        </p>
+
+        <p class="mb-2">
+          <strong>Units Donated:</strong>
+          {{ last_donation.units_donated }}
+        </p>
+
+        <p class="mb-3">
+          <strong>Donation Date:</strong>
+          {{ last_donation.created_at|date:"d M Y" }}
+        </p>
+
+        <a href="{% url 'donors:donation-detail' last_donation.id %}"
+           class="btn action-primary">
+          <i class="bi bi-eye me-1"></i> View Details
+        </a>
+      </div>
+
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Quick Actions -->
+  <div class="card dashboard-card mt-4">
+    <div class="card-body p-4">
+
+      <h5 class="section-heading mb-4">
+        <i class="bi bi-lightning-charge-fill me-2"></i> Quick Actions
+      </h5>
+
+      <div class="d-flex flex-wrap gap-3">
+
+        <a href="{% url 'donors:donor-profile' %}"
+           class="btn action-primary action-btn">
+          <i class="bi bi-person me-1"></i> My Profile
+        </a>
+
+        <a href="{% url 'donors:donor-donations' %}"
+           class="btn action-outline action-btn">
+          <i class="bi bi-clock-history me-1"></i> Donation History
+        </a>
+
+        <a href="{% url 'donors:donor-matching-requests' %}"
+           class="btn action-outline action-btn">
+          <i class="bi bi-arrow-left-right me-1"></i> Blood Requests
+        </a>
+
+        <a href="{% url 'requests:my-requests' %}"
+           class="btn action-outline action-btn">
+          <i class="bi bi-list-check me-1"></i> My Requests
+        </a>
+
+        <a href="{% url 'donors:toggle-availability' %}"
+           class="btn action-outline action-btn">
+          {% if donor.status == 'active' %}
+            <i class="bi bi-pause-circle me-1"></i> Mark Inactive
+          {% else %}
+            <i class="bi bi-play-circle me-1"></i> Mark Active
+          {% endif %}
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

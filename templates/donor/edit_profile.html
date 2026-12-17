@@ -1,0 +1,143 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+  .edit-donor-container {
+    max-width: 900px;
+    margin: 35px auto 60px;
+  }
+
+  .edit-donor-header {
+    background: linear-gradient(135deg, #94112B, #C51636);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+  }
+
+  .edit-donor-card {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+  }
+
+  .edit-donor-card .card-body {
+    padding: 35px;
+  }
+
+  .edit-donor-card label {
+    display: block;
+    font-weight: 600;
+    color: #343A40;
+    margin-bottom: 8px;
+  }
+
+  .edit-donor-card input,
+  .edit-donor-card select,
+  .edit-donor-card textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #D8DDE3;
+    border-radius: 8px;
+    background: white;
+  }
+
+  .edit-donor-card input:focus,
+  .edit-donor-card select:focus,
+  .edit-donor-card textarea:focus {
+    border-color: #C51636;
+    box-shadow: 0 0 0 3px rgba(197,22,54,0.12);
+    outline: none;
+  }
+
+  .save-donor-btn {
+    background: #C51636;
+    color: white;
+    border: none;
+    padding: 11px 27px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .save-donor-btn:hover {
+    background: #94112B;
+    color: white;
+  }
+
+  .cancel-donor-btn {
+    padding: 10px 25px;
+    border-radius: 8px;
+  }
+
+  .errorlist {
+    color: #C51636;
+    font-size: 13px;
+    padding-left: 18px;
+  }
+</style>
+
+<div class="container edit-donor-container">
+
+  <!-- Heading -->
+  <div class="edit-donor-header text-center">
+    <h2>
+      <i class="bi bi-pencil-square me-2"></i> Edit Donor Profile
+    </h2>
+    <p class="mb-0">Keep your donor information accurate and up to date.</p>
+  </div>
+
+  <!-- Form Card -->
+  <div class="card edit-donor-card">
+    <div class="card-body">
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <div class="row">
+          {% for field in form %}
+            <div class="col-md-6 mb-4">
+              {{ field.label_tag }}
+              {{ field }}
+              {% if field.help_text %}
+                <small class="text-muted">{{ field.help_text }}</small>
+              {% endif %}
+              {{ field.errors }}
+            </div>
+          {% endfor %}
+        </div>
+
+        <!-- Buttons -->
+        <div class="text-center mt-3 d-flex justify-content-center flex-wrap gap-2">
+
+          <button type="submit" class="save-donor-btn">
+            <i class="bi bi-check-circle me-1"></i> Save Changes
+          </button>
+
+          <a href="{% url 'donors:donor-profile' %}"
+             class="btn btn-outline-secondary cancel-donor-btn">
+            <i class="bi bi-x-circle me-1"></i> Cancel
+          </a>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

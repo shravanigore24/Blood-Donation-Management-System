@@ -1,0 +1,284 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+  .hospital-dashboard {
+    padding: 15px 0 40px;
+  }
+
+  /* Welcome Header */
+  .dashboard-hero {
+    background: linear-gradient(120deg, #c51636, #94112b);
+    color: white;
+    padding: 32px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 22px rgba(197, 22, 54, 0.15);
+  }
+
+  .dashboard-hero h1 {
+    font-size: 29px;
+    font-weight: 750;
+    margin-bottom: 8px;
+  }
+
+  .dashboard-hero p {
+    color: #ffe8ed;
+    margin: 0;
+  }
+
+  .hero-icon {
+    font-size: 45px;
+    margin-right: 16px;
+  }
+
+  /* Statistics */
+  .stat-card {
+    background: white;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+    height: 100%;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 25px rgba(0, 0, 0, 0.09);
+  }
+
+  .stat-card .card-body {
+    padding: 23px;
+  }
+
+  .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card h6 {
+    color: #777;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .stat-card h3 {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0;
+    color: #252a34;
+  }
+
+  .total-icon {
+    background: #fff0f2;
+    color: #c51636;
+  }
+
+  .open-icon {
+    background: #e8f1ff;
+    color: #1760b5;
+  }
+
+  .matched-icon {
+    background: #fff3d9;
+    color: #946200;
+  }
+
+  .fulfilled-icon {
+    background: #e2f7eb;
+    color: #18834b;
+  }
+
+  /* Quick Actions */
+  .action-card {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 22px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+  }
+
+  .action-header {
+    padding: 21px 25px;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .action-header h5 {
+    color: #252a34;
+    font-weight: 750;
+    margin: 0;
+  }
+
+  .action-body {
+    padding: 25px;
+  }
+
+  .action-btn {
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+
+  .action-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-crimson {
+    background: #c51636;
+    color: white;
+    border: 1px solid #c51636;
+  }
+
+  .btn-crimson:hover {
+    background: #94112b;
+    color: white;
+    border-color: #94112b;
+  }
+
+  @media (max-width: 576px) {
+    .dashboard-hero {
+      padding: 23px 18px;
+    }
+
+    .dashboard-hero h1 {
+      font-size: 23px;
+    }
+
+    .hero-icon {
+      font-size: 35px;
+    }
+
+    .action-body {
+      padding: 18px;
+    }
+  }
+</style>
+
+<div class="hospital-dashboard">
+
+  <!-- WELCOME HEADER -->
+  <div class="dashboard-hero">
+    <div class="d-flex align-items-center">
+      <i class="bi bi-hospital-fill hero-icon"></i>
+      <div>
+        <h1>Hospital Dashboard</h1>
+        <p>
+          Welcome, {{ hospital.hospital_name }}!
+          Manage your blood requests from here.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="row g-4 mb-4">
+
+    <!-- Total Requests -->
+    <div class="col-md-6 col-lg-3">
+      <div class="card stat-card">
+        <div class="card-body">
+          <div class="stat-icon total-icon">
+            <i class="bi bi-clipboard2-pulse"></i>
+          </div>
+          <h6>Total Requests</h6>
+          <h3>{{ stats.total }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Open Requests -->
+    <div class="col-md-6 col-lg-3">
+      <div class="card stat-card">
+        <div class="card-body">
+          <div class="stat-icon open-icon">
+            <i class="bi bi-clock-history"></i>
+          </div>
+          <h6>Open Requests</h6>
+          <h3>{{ stats.open }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Matched Requests -->
+    <div class="col-md-6 col-lg-3">
+      <div class="card stat-card">
+        <div class="card-body">
+          <div class="stat-icon matched-icon">
+            <i class="bi bi-people-fill"></i>
+          </div>
+          <h6>Matched Requests</h6>
+          <h3>{{ stats.matched }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fulfilled Requests -->
+    <div class="col-md-6 col-lg-3">
+      <div class="card stat-card">
+        <div class="card-body">
+          <div class="stat-icon fulfilled-icon">
+            <i class="bi bi-check-circle-fill"></i>
+          </div>
+          <h6>Fulfilled Requests</h6>
+          <h3>{{ stats.fulfilled }}</h3>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- QUICK ACTIONS -->
+  <div class="action-card">
+
+    <div class="action-header">
+      <h5>
+        <i class="bi bi-lightning-charge-fill me-2"
+           style="color:#c51636;"></i>
+        Quick Actions
+      </h5>
+    </div>
+
+    <div class="action-body">
+      <p class="text-muted mb-4">
+        Quickly access the important hospital management features.
+      </p>
+
+      <div class="d-flex flex-wrap gap-3">
+
+        <a href="{% url 'hospital:hospital-profile' %}"
+           class="btn btn-outline-secondary action-btn">
+          <i class="bi bi-pencil-square me-2"></i>
+          Edit Profile
+        </a>
+
+        <a href="{% url 'requests:create-request' %}"
+           class="btn btn-crimson action-btn">
+          <i class="bi bi-droplet-fill me-2"></i>
+          Request Blood
+        </a>
+
+        <a href="{% url 'requests:hospital-requests' %}"
+           class="btn btn-outline-primary action-btn">
+          <i class="bi bi-list-check me-2"></i>
+          My Requests
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

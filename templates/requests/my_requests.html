@@ -1,0 +1,320 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+  .my-requests-page {
+    padding: 15px 0 40px;
+  }
+
+  .request-heading {
+    background: linear-gradient(120deg, #c51636, #94112b);
+    color: white;
+    padding: 32px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 22px rgba(197, 22, 54, 0.15);
+  }
+
+  .request-heading h1 {
+    font-size: 29px;
+    font-weight: 750;
+    margin-bottom: 8px;
+  }
+
+  .request-heading p {
+    margin: 0;
+    color: #ffe8ed;
+  }
+
+  .request-heading .heading-icon {
+    font-size: 42px;
+    margin-right: 12px;
+  }
+
+  .request-card {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 22px rgba(0, 0, 0, 0.06);
+  }
+
+  .request-card-header {
+    padding: 20px 24px;
+    background: white;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .request-card-header h5 {
+    font-weight: 750;
+    color: #252a34;
+  }
+
+  .new-request-btn {
+    background: #c51636;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 17px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+
+  .new-request-btn:hover {
+    background: #94112b;
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .request-card-body {
+    padding: 24px;
+  }
+
+  .request-table {
+    margin-bottom: 0;
+  }
+
+  .request-table thead th {
+    background: #fff1f3;
+    color: #94112b;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 16px;
+    border-bottom: 1px solid #f3d9df;
+    white-space: nowrap;
+  }
+
+  .request-table tbody td {
+    padding: 17px 16px;
+    color: #444;
+    font-size: 14px;
+    vertical-align: middle;
+  }
+
+  .request-table tbody tr:hover {
+    background: #fff8f9;
+  }
+
+  .blood-group {
+    display: inline-block;
+    background: #fff0f2;
+    color: #c51636;
+    padding: 7px 13px;
+    border-radius: 7px;
+    font-weight: 750;
+  }
+
+  .status-badge {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-block;
+  }
+
+  .status-open {
+    background: #e8f1ff;
+    color: #1760b5;
+  }
+
+  .status-matched {
+    background: #fff3d9;
+    color: #946200;
+  }
+
+  .status-fulfilled {
+    background: #e2f7eb;
+    color: #18834b;
+  }
+
+  .status-cancelled {
+    background: #ffe6e9;
+    color: #c51636;
+  }
+
+  .action-btn {
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 11px;
+    white-space: nowrap;
+  }
+
+  .empty-request {
+    text-align: center;
+    padding: 55px 20px;
+  }
+
+  .empty-request i {
+    font-size: 55px;
+    color: #d9a0ab;
+  }
+
+  .empty-request h5 {
+    margin-top: 15px;
+    font-weight: 700;
+    color: #333;
+  }
+
+  .empty-request p {
+    color: #777;
+  }
+
+  @media (max-width: 576px) {
+    .request-heading {
+      padding: 23px 18px;
+    }
+
+    .request-heading h1 {
+      font-size: 23px;
+    }
+
+    .request-card-header,
+    .request-card-body {
+      padding: 16px;
+    }
+  }
+</style>
+
+<div class="my-requests-page">
+
+  <!-- PAGE HEADER -->
+  <div class="request-heading">
+    <div class="d-flex align-items-center">
+      <i class="bi bi-droplet-half heading-icon"></i>
+      <div>
+        <h1>My Blood Requests</h1>
+        <p>Manage your requests and track their current status.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- REQUEST CARD -->
+  <div class="request-card">
+
+    <div class="request-card-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <h5 class="mb-0">
+        <i class="bi bi-clipboard2-pulse me-2" style="color:#c51636;"></i>
+        Your Requests
+      </h5>
+
+      <a href="{% url 'requests:create-request' %}" class="new-request-btn">
+        <i class="bi bi-plus-circle me-1"></i> New Request
+      </a>
+    </div>
+
+    <div class="request-card-body">
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      {% if requests %}
+
+        <div class="table-responsive">
+          <table class="table request-table align-middle">
+
+            <thead>
+              <tr>
+                <th>Blood Group</th>
+                <th>Units</th>
+                <th>Request Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for r in requests %}
+              <tr>
+
+                <td>
+                  <span class="blood-group">
+                    <i class="bi bi-droplet-fill me-1"></i>
+                    {{ r.blood_group }}
+                  </span>
+                </td>
+
+                <td>
+                  <strong>{{ r.units_required }}</strong>
+                </td>
+
+                <td>
+                  <i class="bi bi-calendar3 me-1 text-muted"></i>
+                  {{ r.created_at|date:"d M Y, H:i" }}
+                </td>
+
+                <td>
+                  <span class="status-badge
+                    {% if r.status == 'open' %}status-open
+                    {% elif r.status == 'matched' %}status-matched
+                    {% elif r.status == 'fulfilled' %}status-fulfilled
+                    {% elif r.status == 'cancelled' %}status-cancelled
+                    {% endif %}">
+                    <i class="bi
+                      {% if r.status == 'open' %}bi-clock
+                      {% elif r.status == 'matched' %}bi-people
+                      {% elif r.status == 'fulfilled' %}bi-check-circle
+                      {% elif r.status == 'cancelled' %}bi-x-circle
+                      {% endif %} me-1"></i>
+                    {{ r.status|title }}
+                  </span>
+                </td>
+
+                <td>
+                  {% if r.status == 'open' %}
+
+                    <a href="{% url 'requests:cancel-request' r.id %}"
+                       class="btn btn-outline-danger action-btn"
+                       onclick="return confirm('Are you sure you want to cancel this request?');">
+                      <i class="bi bi-x-circle me-1"></i> Cancel
+                    </a>
+
+                  {% elif r.status == 'matched' and hospital or r.status == 'matched' and r.requested_by == request.user %}
+
+                    <a href="{% url 'requests:mark-fulfilled' r.id %}"
+                       class="btn btn-success action-btn"
+                       onclick="return confirm('Mark this request as fulfilled?');">
+                      <i class="bi bi-check-circle me-1"></i> Mark Fulfilled
+                    </a>
+
+                  {% else %}
+                    <span class="text-muted">—</span>
+                  {% endif %}
+                </td>
+
+              </tr>
+              {% endfor %}
+            </tbody>
+
+          </table>
+        </div>
+
+      {% else %}
+
+        <div class="empty-request">
+          <i class="bi bi-clipboard2-x"></i>
+          <h5>No Blood Requests Yet</h5>
+          <p>You haven't submitted any blood requests. Create a request to get started.</p>
+
+          <a href="{% url 'requests:create-request' %}" class="new-request-btn d-inline-block mt-2">
+            <i class="bi bi-plus-circle me-1"></i> Create Blood Request
+          </a>
+        </div>
+
+      {% endif %}
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

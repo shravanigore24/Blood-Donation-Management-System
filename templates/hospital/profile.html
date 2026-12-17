@@ -1,0 +1,161 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+  .profile-container {
+    max-width: 900px;
+    margin: 35px auto 60px;
+  }
+
+  .profile-header {
+    background: linear-gradient(135deg, #94112B, #C51636);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+  }
+
+  .profile-card {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+  }
+
+  .profile-card .card-body {
+    padding: 35px;
+  }
+
+  .profile-section {
+    color: #94112B;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+
+  .profile-card label {
+    font-weight: 600;
+    color: #343A40;
+    margin-bottom: 7px;
+  }
+
+  .profile-card input,
+  .profile-card select,
+  .profile-card textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #D8DDE3;
+    border-radius: 8px;
+    margin-top: 5px;
+  }
+
+  .profile-card input:focus,
+  .profile-card select:focus,
+  .profile-card textarea:focus {
+    border-color: #C51636;
+    box-shadow: 0 0 0 3px rgba(197,22,54,0.12);
+    outline: none;
+  }
+
+  .account-info {
+    background: #FFF3F5;
+    border-left: 4px solid #C51636;
+    padding: 17px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+  }
+
+  .save-btn {
+    background: #C51636;
+    color: white;
+    border: none;
+    padding: 11px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .save-btn:hover {
+    background: #94112B;
+    color: white;
+  }
+
+  .back-btn {
+    border-radius: 8px;
+    padding: 10px 20px;
+  }
+
+  .errorlist {
+    color: #C51636;
+    font-size: 13px;
+  }
+</style>
+
+<div class="container profile-container">
+
+  <!-- Heading -->
+  <div class="profile-header text-center">
+    <h2><i class="bi bi-hospital-fill"></i> Hospital Profile</h2>
+    <p class="mb-0">Manage and update your hospital information.</p>
+  </div>
+
+  <!-- Profile Card -->
+  <div class="card profile-card">
+    <div class="card-body">
+
+      <form method="post">
+        {% csrf_token %}
+
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        {{ form.non_field_errors }}
+
+        <!-- Account -->
+        <h5 class="profile-section">
+          <i class="bi bi-person-circle me-2"></i> Account Information
+        </h5>
+
+        <div class="account-info">
+          <strong><i class="bi bi-envelope me-2"></i>Email Address:</strong>
+          <span>{{ request.user.email }}</span>
+        </div>
+
+        <hr>
+
+        <!-- Hospital Details -->
+        <h5 class="profile-section mt-4">
+          <i class="bi bi-building me-2"></i> Hospital Details
+        </h5>
+
+        <div class="profile-fields">
+          {{ form.as_p }}
+        </div>
+
+        <!-- Buttons -->
+        <div class="mt-4 d-flex flex-wrap gap-2">
+
+          <button type="submit" class="save-btn">
+            <i class="bi bi-check-circle me-1"></i> Save Changes
+          </button>
+
+          <a href="{% url 'hospital:hospital-dashboard' %}"
+             class="btn btn-outline-secondary back-btn">
+            <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+          </a>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

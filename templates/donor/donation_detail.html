@@ -1,0 +1,191 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  .donation-container {
+    max-width: 850px;
+    margin: 35px auto 60px;
+  }
+
+  .donation-header {
+    background: linear-gradient(135deg, #94112B, #C51636);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+  }
+
+  .donation-card {
+    border: none;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+  }
+
+  .donation-card .card-body {
+    padding: 32px;
+  }
+
+  .detail-section {
+    color: #94112B;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+
+  .detail-box {
+    background: #FFF3F5;
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border-left: 4px solid #C51636;
+  }
+
+  .detail-label {
+    color: #6C757D;
+    font-size: 13px;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .detail-value {
+    color: #252A34;
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  .blood-group {
+    color: #C51636;
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .status-badge {
+    background: #DDF5E5;
+    color: #187A3B;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .back-btn {
+    background: #C51636;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .back-btn:hover {
+    background: #94112B;
+    color: white;
+  }
+</style>
+
+<div class="container donation-container">
+
+  <!-- Heading -->
+  <div class="donation-header text-center">
+    <h2>
+      <i class="bi bi-droplet-fill me-2"></i> Donation Details
+    </h2>
+    <p class="mb-0">Your contribution helps save precious lives.</p>
+  </div>
+
+  <!-- Donation Information -->
+  <div class="card donation-card">
+    <div class="card-body">
+
+      <h5 class="detail-section">
+        <i class="bi bi-heart-pulse me-2"></i> Donation Information
+      </h5>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="detail-box">
+            <span class="detail-label">Blood Group</span>
+            <span class="blood-group">
+              {{ donation.request.blood_group }}
+            </span>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="detail-box">
+            <span class="detail-label">Units Donated</span>
+            <span class="detail-value">
+              {{ donation.units_donated }}
+            </span>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="detail-box">
+            <span class="detail-label">Donation Status</span>
+            <span class="status-badge">
+              {{ donation.status|title }}
+            </span>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="detail-box">
+            <span class="detail-label">Donation Date</span>
+            <span class="detail-value">
+              {{ donation.created_at|date:"d M Y, H:i" }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="my-4">
+
+      <!-- Request Information -->
+      <h5 class="detail-section">
+        <i class="bi bi-clipboard2-pulse me-2"></i> Request Information
+      </h5>
+
+      <div class="row">
+        <div class="col-md-6">
+          <div class="detail-box">
+            <span class="detail-label">City</span>
+            <span class="detail-value">
+              {{ donation.request.city }}
+            </span>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="detail-box">
+            <span class="detail-label">Requester</span>
+            <span class="detail-value">
+              {% if donation.request.hospital %}
+                {{ donation.request.hospital.hospital_name }}
+              {% else %}
+                {% with fullname=donation.request.requested_by.get_full_name %}
+                  {% if fullname %}
+                    {{ fullname }}
+                  {% else %}
+                    {{ donation.request.requested_by.username }}
+                  {% endif %}
+                {% endwith %}
+              {% endif %}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Back Button -->
+      <div class="mt-4">
+        <a href="{% url 'donors:donor-donations' %}" class="btn back-btn">
+          <i class="bi bi-arrow-left me-2"></i> Back to Donations
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

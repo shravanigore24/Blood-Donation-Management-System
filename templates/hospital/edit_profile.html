@@ -1,0 +1,220 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+  .edit-hospital-page {
+    padding: 15px 0 40px;
+  }
+
+  .profile-hero {
+    background: linear-gradient(120deg, #c51636, #94112b);
+    color: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 22px rgba(197, 22, 54, 0.15);
+  }
+
+  .profile-hero h1 {
+    font-size: 28px;
+    font-weight: 750;
+    margin-bottom: 7px;
+  }
+
+  .profile-hero p {
+    color: #ffe8ed;
+    margin: 0;
+  }
+
+  .profile-icon {
+    font-size: 42px;
+    margin-right: 15px;
+  }
+
+  .profile-form-card {
+    background: white;
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.07);
+  }
+
+  .profile-card-header {
+    padding: 21px 27px;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .profile-card-header h5 {
+    font-weight: 750;
+    color: #252a34;
+    margin: 0;
+  }
+
+  .profile-card-body {
+    padding: 30px;
+  }
+
+  .profile-card-body label {
+    font-weight: 650;
+    color: #333;
+    margin-bottom: 9px;
+  }
+
+  .profile-card-body input,
+  .profile-card-body select,
+  .profile-card-body textarea {
+    width: 100%;
+    border: 1px solid #dedede;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+
+  .profile-card-body input:focus,
+  .profile-card-body select:focus,
+  .profile-card-body textarea:focus {
+    border-color: #c51636;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(197, 22, 54, 0.12);
+  }
+
+  .profile-card-body .errorlist {
+    color: #c51636;
+    font-size: 13px;
+    padding-left: 18px;
+    margin-top: 6px;
+  }
+
+  .save-profile-btn {
+    background: #c51636;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-weight: 650;
+    transition: 0.3s;
+  }
+
+  .save-profile-btn:hover {
+    background: #94112b;
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .back-profile-btn {
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 576px) {
+    .profile-hero {
+      padding: 23px 18px;
+    }
+
+    .profile-hero h1 {
+      font-size: 23px;
+    }
+
+    .profile-card-body {
+      padding: 20px;
+    }
+  }
+</style>
+
+<div class="edit-hospital-page">
+
+  <!-- PAGE HEADER -->
+  <div class="profile-hero">
+    <div class="d-flex align-items-center">
+      <i class="bi bi-hospital profile-icon"></i>
+      <div>
+        <h1>Edit Hospital Profile</h1>
+        <p>Keep your hospital information accurate and up to date.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE FORM -->
+  <div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+
+      <div class="profile-form-card">
+
+        <div class="profile-card-header">
+          <h5>
+            <i class="bi bi-person-vcard me-2"
+               style="color:#c51636;"></i>
+            Hospital Information
+          </h5>
+        </div>
+
+        <div class="profile-card-body">
+
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            <!-- MESSAGES -->
+            {% if messages %}
+              {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                  {{ message }}
+                  <button type="button" class="btn-close"
+                          data-bs-dismiss="alert"></button>
+                </div>
+              {% endfor %}
+            {% endif %}
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+              <div class="mb-4">
+
+                <label for="{{ field.id_for_label }}">
+                  {{ field.label }}
+                  {% if field.field.required %}<span class="text-danger">*</span>{% endif %}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                  <small class="text-muted d-block mt-1">
+                    {{ field.help_text }}
+                  </small>
+                {% endif %}
+
+                {{ field.errors }}
+
+              </div>
+            {% endfor %}
+
+            <!-- ACTION BUTTONS -->
+            <div class="d-flex justify-content-between flex-wrap gap-2 mt-4">
+
+              <button type="submit" class="save-profile-btn">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                Save Changes
+              </button>
+
+              <a href="{% url 'hospital:hospital-profile' %}"
+                 class="btn btn-outline-secondary back-profile-btn">
+                <i class="bi bi-arrow-left me-2"></i>
+                Back
+              </a>
+
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

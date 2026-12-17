@@ -1,0 +1,232 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  .profile-container {
+    margin: 35px auto 60px;
+  }
+
+  .profile-header {
+    background: linear-gradient(135deg, #94112B, #C51636);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 28px;
+  }
+
+  .profile-card {
+    background: white;
+    border: none;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    height: 100%;
+  }
+
+  .profile-section-title {
+    color: #94112B;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+
+  .profile-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #ECEEF1;
+  }
+
+  .profile-info:last-child {
+    border-bottom: none;
+  }
+
+  .profile-label {
+    color: #737B86;
+    font-weight: 500;
+  }
+
+  .profile-value {
+    color: #252A34;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .profile-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FCE8ED;
+    color: #C51636;
+    border-radius: 50%;
+    font-size: 20px;
+  }
+
+  .profile-status-active {
+    background: #D1EEDC;
+    color: #146C43;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .profile-status-inactive {
+    background: #E9ECEF;
+    color: #495057;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .edit-profile-btn {
+    background: #C51636;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .edit-profile-btn:hover {
+    background: #94112B;
+    color: white;
+  }
+
+  .back-profile-btn {
+    border: 1px solid #C51636;
+    color: #C51636;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .back-profile-btn:hover {
+    background: #FCE8ED;
+    color: #94112B;
+  }
+
+  @media (max-width: 576px) {
+    .profile-info {
+      align-items: flex-start;
+    }
+  }
+</style>
+
+<div class="container profile-container">
+
+  <!-- Page Heading -->
+  <div class="profile-header text-center">
+    <h2>
+      <i class="bi bi-person-circle me-2"></i>
+      Donor Profile
+    </h2>
+    <p class="mb-0">
+      View and manage your personal donor information.
+    </p>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- Account Information -->
+    <div class="col-md-6">
+      <div class="profile-card">
+
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="profile-icon">
+            <i class="bi bi-person-badge-fill"></i>
+          </div>
+          <h5 class="profile-section-title mb-0">
+            Account Information
+          </h5>
+        </div>
+
+        <hr>
+
+        <div class="profile-info">
+          <span class="profile-label">Username</span>
+          <span class="profile-value">{{ request.user.username }}</span>
+        </div>
+
+        <div class="profile-info">
+          <span class="profile-label">Email Address</span>
+          <span class="profile-value">{{ request.user.email }}</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Donor Information -->
+    <div class="col-md-6">
+      <div class="profile-card">
+
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="profile-icon">
+            <i class="bi bi-droplet-fill"></i>
+          </div>
+          <h5 class="profile-section-title mb-0">
+            Donor Information
+          </h5>
+        </div>
+
+        <hr>
+
+        <div class="profile-info">
+          <span class="profile-label">Full Name</span>
+          <span class="profile-value">{{ donor.full_name }}</span>
+        </div>
+
+        <div class="profile-info">
+          <span class="profile-label">Status</span>
+          <span class="profile-value">
+            <span class="{% if donor.status == 'active' %}profile-status-active{% else %}profile-status-inactive{% endif %}">
+              {{ donor.status|title }}
+            </span>
+          </span>
+        </div>
+
+        <div class="profile-info">
+          <span class="profile-label">Blood Group</span>
+          <span class="profile-value">{{ donor.blood_group }}</span>
+        </div>
+
+        <div class="profile-info">
+          <span class="profile-label">Phone Number</span>
+          <span class="profile-value">{{ donor.phone }}</span>
+        </div>
+
+        <div class="profile-info">
+          <span class="profile-label">Location</span>
+          <span class="profile-value">{{ donor.city }}, {{ donor.state }}</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="d-flex gap-3 flex-wrap mt-4">
+
+    <a href="{% url 'donors:donor-profile-edit' %}" class="edit-profile-btn">
+      <i class="bi bi-pencil-square me-2"></i>
+      Edit Profile
+    </a>
+
+    <a href="{% url 'donors:donor-dashboard' %}" class="back-profile-btn">
+      <i class="bi bi-arrow-left me-2"></i>
+      Back to Dashboard
+    </a>
+
+  </div>
+
+</div>
+
+{% endblock %}

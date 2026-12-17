@@ -1,0 +1,322 @@
+
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OBDMS | Online Blood Donation Management System</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+
+  <style>
+    :root {
+      --primary-red: #c51636;
+      --dark-red: #94112b;
+      --light-bg: #f7f8fa;
+      --dark-text: #252a34;
+    }
+
+    body {
+      background: var(--light-bg);
+      color: var(--dark-text);
+      font-family: "Segoe UI", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .main-navbar {
+      background: #ffffff;
+      padding: 14px 0;
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-brand {
+      color: var(--primary-red) !important;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .navbar-brand i {
+      margin-right: 7px;
+    }
+
+    .navbar-nav .nav-link {
+      color: #444 !important;
+      font-weight: 600;
+      padding: 10px 14px !important;
+      transition: 0.3s;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: var(--primary-red) !important;
+    }
+
+    .navbar-toggler {
+      border: 1px solid #ddd;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: 0 0 0 3px rgba(197, 22, 54, 0.15);
+    }
+
+    /* Login */
+    .navbar-nav .login-link {
+      color: var(--primary-red) !important;
+      font-weight: 700;
+    }
+
+    /* Register Button */
+    .navbar-nav .nav-link.register-btn {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      background-color: #C51636 !important;
+      color: #FFFFFF !important;
+      border: 2px solid #C51636 !important;
+      border-radius: 8px;
+      padding: 10px 22px !important;
+      margin-left: 8px;
+      font-weight: 700 !important;
+      font-size: 15px;
+      text-decoration: none !important;
+      opacity: 1 !important;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-nav .nav-link.register-btn i {
+      color: #FFFFFF !important;
+      margin-right: 6px;
+    }
+
+    .navbar-nav .nav-link.register-btn:hover,
+    .navbar-nav .nav-link.register-btn:focus {
+      background-color: #94112B !important;
+      border-color: #94112B !important;
+      color: #FFFFFF !important;
+    }
+
+    .logout-link {
+      color: var(--primary-red) !important;
+    }
+
+    .notification-link {
+      font-size: 19px;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      min-height: 65vh;
+    }
+
+    /* Messages */
+    .alert {
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Footer */
+    .main-footer {
+      background: #252a34;
+      color: #ffffff;
+      padding: 30px 15px;
+      margin-top: 55px;
+      text-align: center;
+    }
+
+    .footer-heart {
+      color: #ff526d;
+    }
+
+    .main-footer p {
+      margin-bottom: 7px;
+      font-weight: 600;
+    }
+
+    .main-footer small {
+      color: #d0d0d0;
+    }
+
+    @media (max-width: 991px) {
+      .navbar-nav {
+        padding-top: 10px;
+      }
+
+      .navbar-nav .nav-link.register-btn {
+        display: inline-flex !important;
+        margin: 5px 0;
+        width: fit-content;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg main-navbar">
+  <div class="container">
+
+    <a class="navbar-brand" href="{% url 'home' %}">
+      <i class="bi bi-heart-pulse-fill"></i> OBDMS
+    </a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar" aria-expanded="false"
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+      <!-- Left Menu -->
+      <ul class="navbar-nav me-auto ms-lg-3">
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'home' %}">
+            <i class="bi bi-house-door"></i> Home
+          </a>
+        </li>
+
+        {% if user.is_authenticated %}
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'donors:donors-page' %}">
+            <i class="bi bi-people"></i> Donors
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'hospital:hospitals-page' %}">
+            <i class="bi bi-hospital"></i> Hospitals
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'requests:create-request' %}">
+            <i class="bi bi-droplet"></i> Request Blood
+          </a>
+        </li>
+
+        {% endif %}
+
+        {% if not user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'hospital:register-hospital' %}">
+            <i class="bi bi-hospital"></i> Register Hospital
+          </a>
+        </li>
+        {% endif %}
+
+      </ul>
+
+      <!-- Right Menu -->
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+
+        {% if user.is_authenticated and request.user.donor %}
+        <li class="nav-item">
+          <a class="nav-link notification-link"
+             href="{% url 'donors:donor-notifications' %}"
+             title="Notifications">
+            <i class="bi bi-bell-fill"></i>
+          </a>
+        </li>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'dashboard' %}">
+            <i class="bi bi-speedometer2"></i> Dashboard
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link logout-link" href="{% url 'logout' %}">
+            <i class="bi bi-box-arrow-right"></i> Logout
+          </a>
+        </li>
+
+        {% else %}
+
+        <li class="nav-item">
+          <a class="nav-link login-link" href="{% url 'login' %}">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link register-btn" href="{% url 'donors:register-donor' %}">
+            <i class="bi bi-person-plus"></i> Register
+          </a>
+        </li>
+
+        {% endif %}
+
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+<!-- MESSAGES -->
+{% if messages %}
+<div class="container mt-3">
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+         role="alert">
+      {{ message }}
+      <button type="button" class="btn-close"
+              data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- MAIN CONTENT -->
+<main class="container mt-4">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+  <div class="container">
+    <p>
+      <i class="bi bi-heart-pulse-fill footer-heart"></i>
+      Online Blood Donation Management System
+    </p>
+    <small>
+      Donate Blood, Save Lives.
+      Made with <i class="bi bi-heart-fill footer-heart"></i> for humanity.
+    </small>
+    <div class="mt-2">
+      <small>&copy; 2026 OBDMS. All Rights Reserved.</small>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  setTimeout(() => {
+    document.querySelectorAll('.alert').forEach(alert => {
+      bootstrap.Alert.getOrCreateInstance(alert).close();
+    });
+  }, 4000);
+</script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

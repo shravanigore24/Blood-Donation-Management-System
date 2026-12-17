@@ -1,0 +1,242 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+  .create-request-page {
+    padding: 15px 0 45px;
+  }
+
+  .request-hero {
+    background: linear-gradient(120deg, #c51636, #94112b);
+    color: white;
+    padding: 32px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 22px rgba(197, 22, 54, 0.15);
+  }
+
+  .request-hero h1 {
+    font-size: 29px;
+    font-weight: 750;
+    margin-bottom: 8px;
+  }
+
+  .request-hero p {
+    color: #ffe8ed;
+    margin: 0;
+  }
+
+  .request-hero-icon {
+    font-size: 43px;
+    margin-right: 15px;
+  }
+
+  .form-card {
+    background: white;
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.07);
+  }
+
+  .form-card-header {
+    padding: 22px 28px;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .form-card-header h5 {
+    font-weight: 750;
+    color: #252a34;
+    margin: 0;
+  }
+
+  .form-card-body {
+    padding: 30px;
+  }
+
+  .form-label {
+    font-weight: 650;
+    color: #333;
+    margin-bottom: 9px;
+  }
+
+  .form-label i {
+    color: #c51636;
+    margin-right: 6px;
+  }
+
+  .form-control,
+  .form-select {
+    min-height: 48px;
+    border: 1px solid #dedede;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    border-color: #c51636;
+    box-shadow: 0 0 0 3px rgba(197, 22, 54, 0.12);
+  }
+
+  .submit-request-btn {
+    background: #c51636;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.3s;
+  }
+
+  .submit-request-btn:hover {
+    background: #94112b;
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .request-note {
+    background: #fff3f5;
+    border-left: 4px solid #c51636;
+    padding: 13px 15px;
+    border-radius: 7px;
+    color: #6b3440;
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 576px) {
+    .request-hero {
+      padding: 23px 18px;
+    }
+
+    .request-hero h1 {
+      font-size: 23px;
+    }
+
+    .form-card-body {
+      padding: 20px;
+    }
+  }
+</style>
+
+<div class="create-request-page">
+
+  <!-- PAGE HEADER -->
+  <div class="request-hero">
+    <div class="d-flex align-items-center">
+      <i class="bi bi-droplet-half request-hero-icon"></i>
+      <div>
+        <h1>Request Blood</h1>
+        <p>Submit your blood requirement and connect with matching donors.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM SECTION -->
+  <div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+
+      <div class="form-card">
+
+        <div class="form-card-header">
+          <h5>
+            <i class="bi bi-clipboard2-pulse me-2"
+               style="color:#c51636;"></i>
+            Blood Request Details
+          </h5>
+        </div>
+
+        <div class="form-card-body">
+
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="alert"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          <div class="request-note">
+            <i class="bi bi-info-circle-fill me-2"></i>
+            Please enter accurate details so matching donors can be notified.
+          </div>
+
+          <form method="POST" novalidate>
+            {% csrf_token %}
+
+            <!-- BLOOD GROUP -->
+            <div class="mb-4">
+              <label class="form-label">
+                <i class="bi bi-droplet-fill"></i>
+                Blood Group Needed *
+              </label>
+
+              <select name="blood_group" class="form-select" required>
+                <option value="">-- Select Blood Group --</option>
+                {% for value, label in blood_groups %}
+                  <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- UNITS -->
+            <div class="mb-4">
+              <label class="form-label">
+                <i class="bi bi-hospital"></i>
+                Units Required *
+              </label>
+
+              <input
+                type="number"
+                name="units_required"
+                min="1"
+                class="form-control"
+                placeholder="Enter number of units"
+                required>
+            </div>
+
+            <!-- CITY -->
+            <div class="mb-4">
+              <label class="form-label">
+                <i class="bi bi-geo-alt-fill"></i>
+                City *
+              </label>
+
+              <input
+                type="text"
+                name="city"
+                class="form-control"
+                placeholder="Enter your city"
+                required>
+            </div>
+
+            <!-- SUBMIT -->
+            <div class="d-grid mt-4">
+              <button type="submit" class="submit-request-btn">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                Submit Blood Request
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+      <p class="text-center text-muted mt-3 small">
+        <i class="bi bi-shield-check me-1"></i>
+        Your request details are handled through the OBDMS platform.
+      </p>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
