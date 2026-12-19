@@ -1,158 +1,151 @@
-# Online-blood-donation-management-system
+# 🩸 Online Blood Donation Management System
 
-**Project Overview
+## 📌 Project Overview
 
-The Online Blood Donation Management System (OBDMS) eliminates fake blood inventory concepts and ensures that blood donation happens only when a valid request exists.
+The Online Blood Donation Management System (OBDMS) is a request-based platform that connects blood donors with people and hospitals in need of blood. It ensures genuine blood donation requests, medical compatibility matching, and donor privacy.
 
 It follows a donor-first, request-based architecture where:
 
-Donors cannot donate without a real request
+- Donors cannot donate without a valid blood request.
+- Matching is based on medical blood compatibility.
+- Contact details are shared only after request acceptance.
+- No fake blood stock or inventory logic is maintained.
 
-Matching is based on medical blood compatibility
+## ✨ Key Features
 
-Contact details are shared only after acceptance
+- Request-based blood donation system
+- Medical blood compatibility matching
+- Secure donor privacy
+- Role-based access (Donor / Hospital / Requester)
+- Email notifications using SMTP integration
+- Donation history tracking
+- No fake blood inventory or stock logic
 
-No fake stock or blood bank inventory logic
+## 📦 Core Modules
 
-**Key Features
+1. Donor Module
+2. Hospital Module
+3. Blood Request Module
+4. Matching & Notification Module
+5. Donation Tracking Module
+6. Admin Module (Future Enhancement)
 
-Request-based blood donation system
+## 🔄 System Flow
 
-Medical blood compatibility matching
+1. User or hospital creates a blood request.
+2. System matches compatible donors by blood group and city.
+3. Donors receive email notifications.
+4. Donor accepts or rejects the request.
+5. Contact details are shared after acceptance.
+6. Physical blood donation takes place.
+7. Request is marked as fulfilled.
 
-Secure donor privacy
+## 🛠️ Technology Stack
 
-Role-based access (Donor / Hospital / Requester)
+### Frontend
+- HTML
+- CSS
+- Bootstrap
 
-Email notifications (SMTP integration)
+### Backend
+- Python
+- Django Framework
 
-Donation history tracking
+### Database
+- SQLite3
 
-No inventory or fake stock logic
+### Email & Notifications
+- Gmail SMTP
+- In-app notification system
 
-**Core Modules
+## 🗄️ Database Models Used
 
-Donor Module
+- User (Django built-in)
+- Donor
+- Hospital
+- BloodRequest
+- RequestMatch
+- DonorDonation
+- DonorNotification
 
-Hospital Module
+## 🔐 Security & Validation
 
-Blood Request Module
+- Role-based authentication
+- Donor cannot donate without an accepted request
+- Request cannot be modified after fulfillment or cancellation
+- Self-donation prevention
+- Aadhaar stored as last four digits only
+- Full model-level validation using `clean()`
 
-Matching & Notification Module
+## ⚙️ Installation Guide
 
-Donation Tracking Module
+### 1. Clone Repository
 
-(Admin Module – Future Enhancement)
+```bash
+git clone https://github.com/shravanigore24/Blood-Donation-Management-System.git
+cd Blood-Donation-Management-System
+```
 
-**System Flow
+### 2. Create Virtual Environment
 
-User or Hospital creates a blood request
-
-System matches compatible donors by blood group & city
-
-Donors receive email notification
-
-Donor accepts or rejects request
-
-Contact details shared after acceptance
-
-Physical donation occurs
-
-Request marked as fulfilled
-
-**Technology Stack
-Frontend
-
-HTML
-
-CSS
-
-Bootstrap
-
-Backend
-
-Python
-
-Django Framework
-
-Database
-
-SQLite3
-
-Email & Notifications
-
-Gmail SMTP
-
-In-app notification system
-
-🗄 Database Models Used
-
-User (Django built-in)
-
-Donor
-
-Hospital
-
-BloodRequest
-
-RequestMatch
-
-DonorDonation
-
-DonorNotification
-
-**Security & Validation
-
-Role-based authentication
-
-Donor cannot donate without accepted request
-
-Request cannot be modified after fulfillment/cancellation
-
-Self-donation prevention
-
-Aadhaar stored as last 4 digits only
-
-Full model-level validation using clean()
-
-**Installation Guide
-1️⃣ Clone Repository
-git clone https://github.com/YOUR-USERNAME/Online-blood-donation-management-system.git
-cd Online-blood-donation-management-system
-
-2️⃣ Create Virtual Environment
+```bash
 python -m venv venv
-venv\Scripts\activate   # Windows
+```
 
-3️⃣ Install Requirements
+Activate the virtual environment on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 3. Install Requirements
+
+```bash
 pip install -r requirements.txt
+```
 
-4️⃣ Run Migrations
+### 4. Run Migrations
+
+```bash
 python manage.py migrate
+```
 
-5️⃣ Run Server
+### 5. Run Development Server
+
+```bash
 python manage.py runserver
+```
 
-📄 requirements.txt
-Django>=5.0
+Open the following address in your browser:
 
-🔮 Future Enhancements
+`http://127.0.0.1:8000/`
 
-SMS alerts for emergencies
+## 📄 Requirements
 
-Distance-based donor matching
+- Python
+- Django >= 5.0
+- SQLite3
 
-AI-based blood demand prediction
+## 🔮 Future Enhancements
 
-Analytics dashboard for hospitals
+- SMS alerts for emergencies
+- Distance-based donor matching
+- AI-based blood demand prediction
+- Analytics dashboard for hospitals
+- Mobile application integration
+- Admin monitoring module
 
-Mobile application integration
+## 📚 References
 
-Admin monitoring module
+- Django Official Documentation
+- Python Official Documentation
 
-📚 References
+## 🔗 GitHub Repository
 
-Django Official Documentation
+[Online Blood Donation Management System](https://github.com/shravanigore24/Blood-Donation-Management-System)
 
-Python Official Documentation
+## 👩‍💻 Author
 
+**Shravani Gore**
+
+GitHub Profile: [@shravanigore24](https://github.com/shravanigore24)
